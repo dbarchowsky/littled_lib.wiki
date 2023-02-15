@@ -15,5 +15,20 @@ Handles requests for page content.
 
 **Properties** 
 
-- [SectionContent](Record-classes#SectionContent) `$content` - Page content stored in a database.
-- [ContentFilters](Filters-classes#ContentFilters) `$filters` - Filters applied to listings records.
+| type | property | function |
+| --- | --- | --- |
+| [SectionContent](Record-classes#SectionContent) | `$content` | Page content stored in a database |
+| [ContentFilters](Filters-classes#ContentFilters) | `$filters` | Filters applied to listings records |
+
+# RoutedPageContent
+
+Extends [PageContent](#PageContent) to add methods to register and load [[record classes|Record-classes]], [[filter classes|Filters-classes]], and [[routes|Route-classes]] for a specific content type.
+
+**Properties** 
+
+| type | property | function |
+| --- | --- | --- |
+| static string | `$content_class` | The name of the record class to be associated with this page |
+| static string | `$filters_class` | The name of the filters class to be associated with this page |
+| static string | `$route_class` | The name of the routes class to be associated with this page |
+| static string | `$template_filename` | The filename of the template used to render the page content |
