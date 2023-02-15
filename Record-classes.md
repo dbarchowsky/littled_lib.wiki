@@ -12,4 +12,20 @@ Extends [SerializedContent](#SerializedContent) by adding properties of the seri
 
 **Properties**
 
-- [ContentProperties](#ContentProperties) `$content_properties` - Properties of the content being retrieved and committed.
+| type | property | function |
+| --- | --- | --- |
+| [ContentProperties](#ContentProperties) | `$content_properties` | Properties of the content being retrieved and committed. |
+
+# KeywordSectionContent
+
+Extends [SectionContent](#SectionContent) by adding keyword properties that standardize retrieving and committing keyword terms associated with a content record.
+
+**Properties**
+
+| type | property | function |
+| --- | --- | --- |
+| StringTextarea | `$keyword_input` | Collect keyword terms from request data |
+| Keyword[] | `$keywords` | List of keywords linked to a record |
+| string | `$keyword_cell_template` | Path to template used to display individual keyword terms on frontend pages |
+| string | `$keyword_list_template` | Path to template used to display a list of all keyword terms on frontend pages |
+
