@@ -28,8 +28,8 @@ Extends [PageContent](#PageContent) to add methods to register and load [[record
 
 | type | property | function |
 | --- | --- | --- |
-| static string | `$content_class` | The name of the record class to be associated with this page |
-| static string | `$filters_class` | The name of the filters class to be associated with this page |
-| static string | `$route_class` | The name of the routes class to be associated with this page |
+| static string | `$content_class` | The name of the [SectionContent](Record-classes#SectionContent) record class to be associated with this page |
+| static string | `$filters_class` | The name of the [ContentFilters](Filters-classes#ContentFilters) filters class to be associated with this page |
+| static string | `$route_class` | The name of the [SectionNavigationRoutes](Route-classes#SectionNavigationRoutes) routes class to be associated with this page |
 | static string | `$template_filename` | The filename of the template used to render the page content |
 | [SectionNavigationRoutes](Route-classes#SectionNavigationRoutes) | `$routes` | Properties of all the routes available to this content type. Used to format links to those routes within page content |
