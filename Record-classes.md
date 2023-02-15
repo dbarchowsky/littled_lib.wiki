@@ -6,6 +6,17 @@ Routines for fetching and committing database records.
 
 Properties of different content types, e.g. content type id, table name, routes, and templates.
 
+**Properties**
+
+| type | property | function |
+| --- | --- | --- |
+| ImageProperties[] | `$image_properties` | (Proposed) List of properties of all image sizes associated with the principal content type |
+| StringTextField | `$name` | Plain English descriptor of the content type |
+| IntegerSelect | `$parent_id` | Numeric identifier of the content type that is a parent of the principal content type |
+| ContentRoutes[] | `$routes` | List of routes to pages displaying record data |
+| StringTextField | `$table` | Name of the table where records of this content type are stored |
+| ContentTemplate[] | `$templates` | List of templates used to render pages displaying record data |
+
 # SectionContent
 
 Extends [SerializedContent](#SerializedContent) by adding properties of the serialized content.
