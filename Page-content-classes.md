@@ -6,7 +6,7 @@ The `$content` property is for retrieving and committing records for single reco
 
 # PageContent
 
-Handles requests for page content. 
+Handles requests for page content by retrieving data and using it to render content using content templates.
 
 - Processes client requests. 
 - Fetches record data.
