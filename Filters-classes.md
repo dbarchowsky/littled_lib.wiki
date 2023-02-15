@@ -2,7 +2,7 @@
 
 Collection of core filters used for navigation.
 
-##Properties##
+**Properties**
 
 - `BooleanContentFilter $display_listings` - Flag determining if listings data is retrieved by default or not.
 - `IntegerContentFilter $listings_length` - The number of records displayed on each page of a set of listings pages.
@@ -17,7 +17,7 @@ Collection of core filters used for navigation.
 
 Extends [FilterCollection](#FilterCollection) to add properties that provide information about the content being retrieved for listings data. 
 
-##Properties##
+**Properties**
 
-- [ContentProperties](#ContentProperties) `$content_properties` - Properties of the type of content being managed with this set of filters.
+- [ContentProperties](Record-classes#ContentProperties) `$content_properties` - Properties of the type of content being managed with this set of filters.
 - `static int $content_type_id` - Numeric id of the content type being managed with this set of filters.
