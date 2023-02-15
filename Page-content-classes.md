@@ -15,7 +15,7 @@ Handles requests for page content by retrieving data and using it to render cont
 
 **Properties** 
 
-| type | property | function |
+| type | property | purpose |
 | --- | --- | --- |
 | [SectionContent](Record-classes#SectionContent) | `$content` | Page content stored in a database |
 | [ContentFilters](Filters-classes#ContentFilters) | `$filters` | Filters applied to listings records |
@@ -26,10 +26,21 @@ Extends [PageContent](#PageContent) to add methods to register and load [[record
 
 **Properties** 
 
-| type | property | function |
+| type | property | purpose |
 | --- | --- | --- |
 | static string | `$content_class` | The name of the [SectionContent](Record-classes#SectionContent) record class to be associated with this page |
 | static string | `$filters_class` | The name of the [ContentFilters](Filters-classes#ContentFilters) filters class to be associated with this page |
 | static string | `$route_class` | The name of the [SectionNavigationRoutes](Route-classes#SectionNavigationRoutes) routes class to be associated with this page |
 | static string | `$template_filename` | The filename of the template used to render the page content |
 | [SectionNavigationRoutes](Route-classes#SectionNavigationRoutes) | `$routes` | Properties of all the routes available to this content type. Used to format links to those routes within page content |
+
+# APIRoute
+
+Extends [PageContent](#PageContent) to add a JSONRecordResponse property used to convert the page content from the content normally sent as an HTML response to content sent as JSON. 
+
+**Properties** 
+
+| type | property | purpose |
+| --- | --- | --- |
+| static string | `$controller_class` | The name of the [ContentController](Controller-classes#ContentController) class to use as the content controller.
+| JSONRecordResponse | `$json` | Send page content as JSON response |
