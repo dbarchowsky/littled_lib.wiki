@@ -12,4 +12,4 @@ Extends [SerializedContent](#SerializedContent) by adding properties of the seri
 
 **Properties**
 
-- [ContentProperties](Record-classes#ContentProperties) `$content_properties` - Properties of the content being retrieved and committed.
+- [ContentProperties](#ContentProperties) `$content_properties` - Properties of the content being retrieved and committed.
