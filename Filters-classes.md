@@ -1,4 +1,4 @@
-# `FilterCollection`
+# FilterCollection
 
 Collection of core filters used for navigation.
 
@@ -13,7 +13,7 @@ Collection of core filters used for navigation.
 - `int $previous_record_id` - Record id of the record immediately before the current record in a set of filtered listings.
 - `int $record_count` - Total number number of records in a set of filtered listings pages.
 
-# `ContentFilters`
+# ContentFilters
 
 Extends [FilterCollection](#FilterCollection) to add properties that provide information about the content being retrieved for listings data. 
 
