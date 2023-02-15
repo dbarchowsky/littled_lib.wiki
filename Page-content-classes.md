@@ -32,3 +32,4 @@ Extends [PageContent](#PageContent) to add methods to register and load [[record
 | static string | `$filters_class` | The name of the filters class to be associated with this page |
 | static string | `$route_class` | The name of the routes class to be associated with this page |
 | static string | `$template_filename` | The filename of the template used to render the page content |
+| [SectionNavigationRoutes](Route-classes#SectionNavigationRoutes) | `$routes` | Properties of all the routes available to this content type. Used to format links to those routes within page content |
