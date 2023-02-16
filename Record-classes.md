@@ -6,8 +6,9 @@ Routines for fetching and committing database records.
 
 | type | property | purpose |
 | --- | --- | --- |
-| IntegerInput | `$id` | Numeric identifier of a requested record | 
+| static int | `$content_type_id` | Numeric identifier of the record's content type |
 | static string | `$table_name` | Name of the table in the database that stores records for this content type |
+| IntegerInput | `$id` | Numeric identifier of a requested record | 
 
 # ContentProperties
 
@@ -31,8 +32,8 @@ Extends [SerializedContent](#SerializedContent) by adding properties of the seri
 
 | property | purpose |
 | --- | --- |
-| `CONTENT_TYPE_ID` | Numeric identifier of the content type of this object |
 | `ID_KEY` | Key to use to collect record id values from client request data |
+| `$content_type_id` | Numeric identifier of the content type of this object |
 | `$table_name` | Name of the database table that holds data for this object |
 
 **Properties**
