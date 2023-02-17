@@ -55,3 +55,6 @@ Extends [SectionContent](#SectionContent) by adding keyword properties that stan
 | string | `$keyword_cell_template` | Path to template used to display individual keyword terms on frontend pages |
 | string | `$keyword_list_template` | Path to template used to display a list of all keyword terms on frontend pages |
 
+# Album
+
+Extends [KeywordSectionContent](#KeywordSectionContent) to add lists of images that together make up album content.
