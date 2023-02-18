@@ -53,7 +53,7 @@ Extends [APIRoute](#APIRoute) to handle api requests for pages containing conten
 | --- | --- | --- |
 | ContentFilters | $filters | Filters used to retrieve listings data |
 
-# APIListingsRoute
+# APIRecordRoute
 
 Extends [APIRoute](#APIRoute) to handle api requests for pages containing single record derived content.
 
