@@ -44,6 +44,7 @@ Extends [PageContent](#PageContent) to add a JSONRecordResponse property used to
 | --- | --- | --- |
 | static string | `$controller_class` | The name of the [ContentController](Controller-classes#ContentController) class to use as the content controller.
 | JSONRecordResponse | `$json` | Send page content as JSON response |
+| ContentProperties | `getContentProperties()` | Abstract method returning content properties for the content type being manipulated |
 
 # APIListingsRoute
 
@@ -51,7 +52,7 @@ Extends [APIRoute](#APIRoute) to handle api requests for pages containing conten
 
 | type | property | purpose |
 | --- | --- | --- |
-| ContentFilters | $filters | Filters used to retrieve listings data |
+| ContentFilters | `$filters` | Filters used to retrieve listings data |
 
 # APIRecordRoute
 
@@ -59,6 +60,6 @@ Extends [APIRoute](#APIRoute) to handle api requests for pages containing single
 
 | type | property | purpose |
 | --- | --- | --- |
-| SectionContent | $content | Record content used to fill out content templates |
-| ContentFilters | $filters | Collect and persist filter values |
+| SectionContent | `$content` | Record content used to fill out content templates |
+| ContentFilters | `$filters` | Collect and persist filter values |
 
