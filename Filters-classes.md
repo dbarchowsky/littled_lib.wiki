@@ -26,3 +26,4 @@ Extends [FilterCollection](#FilterCollection) to add properties that provide inf
 | [ContentProperties](Record-classes#ContentProperties) | `$content_properties` | Properties of the type of content being managed with this set of filters |
 | `static int` | `$content_type_id` | Numeric id of the content type being managed with this set of filters |
 | `static int` | `$default_listings_length` | Default number of records to display on a single listings page |
+| `static int` | `$cookie_key` | Key to use to store filter values in cookies |
