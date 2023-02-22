@@ -62,4 +62,5 @@ Extends [APIRoute](#APIRoute) to handle api requests for pages containing single
 | --- | --- | --- |
 | SectionContent | `$content` | Record content used to fill out content templates |
 | ContentFilters | `$filters` | Collect and persist filter values |
+| `static string` | `$base_route` | Base route component of this route |
 
