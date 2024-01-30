@@ -1,5 +1,6 @@
 # Class Documentation
 * [[Record classes|Record-classes]]
+  * [[Linked content|Linked-content]]
   * [[Retrieving related record content|Retrieving-related-record-content]]
 * [[Filters classes|Filters-classes]]
 * [[Page content classes|Page-content-classes]]
