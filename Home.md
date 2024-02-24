@@ -5,3 +5,4 @@
 * [[Filters classes|Filters-classes]]
 * [[Page content classes|Page-content-classes]]
 * [[Route classes|Route-classes]]
+* [[Content controller classes|Content-controller-classes]]
