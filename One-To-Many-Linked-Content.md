@@ -22,7 +22,7 @@ E.g. `Contact` > `ContactHistoryLinks` > `ContactHistory[]` > `ContactEvent`
 
 The same event can be linked to the parent record multiple times. `ContactHistory` contains a date field indicating when the status was updated. So a contact can change from "emailed" to "on hiatus" to "made purchase" and back to "on hiatus". 
 
-#### Database structure
+## Database structure
 
 | `contact` | 
 |-----------| 
@@ -63,11 +63,11 @@ INNER JOIN contact_event e ON h.event_id = e.id;
 | Damien Barch | "received response" | 2024-01-21 | "Said they were sorry." | 1 | 9| 
 | Damien Barch | "reactivated" | 2024-01-22 | | 1 | 16 |
 
-#### PHP classes
+## PHP classes
 
 Primary content class (`SectionContent`). This is the top-level parent record. It will have `SerializedContent` properties as one-to-one links to child records, or `OneToManyContentLink` properties as one-to-many links to child records.
 
-##### Top-level parent record
+### Top-level parent record
 
 ```php
 class Contact extends SectionContent
@@ -82,7 +82,7 @@ class Contact extends SectionContent
         $this->history = new ContactHistoryLinks();
 ```
 
-###### Assigning values
+#### Assigning values
 
 Assigning a record id value to the parent content class will also assign that value to the linked content class's primary id property.
 
@@ -98,7 +98,7 @@ $content->linked->setLinkId(20);
 $content->linked->setLinkId([4, 8, 23, 16])
 ```
 
-##### One-to-many content links
+### One-to-many content links
 
 One to many links are managed by `OneToManyContentLink`. This manages the array of child records.
 
@@ -115,7 +115,7 @@ class ContactHistoryLinks extends OneToManyContentLink
             ->setColumnName('contact_id');
 ```
 
-##### Linked content
+### Linked content
 
 The individual links of a one-to-many relationship are managed with `LinkedContent` objects. This stores the parent and child record ids along with any data associated specifically with the link, e.g. time the link was created, or notes about the link.  
 
@@ -143,7 +143,7 @@ class ContactHistory extends LinkedContent
         $this->event->event->setAsNotRequired();
 ```
 
-##### Bottom-level child
+### Bottom-level child
 
 The bottom-level child record is `SerializedContent` which automatically assumes a primary key record id property along with the other fields in the child record.
 
