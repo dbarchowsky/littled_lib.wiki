@@ -63,3 +63,68 @@ INNER JOIN contact_event e ON h.event_id = e.id;
 | Damien Barch | "received response" | 2024-01-21 | "Said they were sorry." | 1 | 9| 
 | Damien Barch | "reactivated" | 2024-01-22 | | 1 | 16 |
 
+#### PHP classes
+
+`Contact` (`SectionContent`)
+`ContactHistoryLinks` (`OneToManyContentLink`)
+`ContactHistory` (`SerializedContent`)
+`ContactEvent` (`SerializedContent`)
+
+```php
+class Contact extends SectionContent
+{
+    public ContactHistoryLinks $history;
+    
+    protected static string $table_name = 'contact';
+    protected static int $contact_type_id = self::CONTENT_TYPE_ID;
+
+    public function __construct()
+    {
+        $this->history = new ContactHistoryLinks();
+```
+
+```php 
+class ContactHistoryLinks extends OneToManyContentLink
+{
+    /** @var ContactHistory[] */
+    protected array $records = [];
+    protected static string $content_class = ContactHistory::class;
+
+    public function __construct()
+    {
+        $this->primary_id = (new ForeignKeyInput('Contact id', LittledGlobals::ID_KEY))
+            ->setColumnName('contact_id');
+```
+
+```php
+class ContactHistory extends LinkedContent
+{
+    public ContactEvent $event;
+
+    protected static string $table_name = 'contact_history';
+
+    public function __construct()
+    {
+        $this->primary_id = (new ForeignKeyInput('contact_id', Contact::ID_KEY, true))
+            ->setColumnName('contact_id);
+        $this->link_id = (new ForeignKeyInput('event_id', 'contactEventId', true))
+            ->setColumnName('event_id)
+            ->setAllowMultiple(false);
+
+        $this->event = new ContactEvent();
+        // event id is collected from request data by the ContactHistory->link_id property
+        $this->event->id
+            ->setAsNotRequired()
+            ->setKey($this->link_id->key);
+        // event name is not collected from request data in this context
+        $this->event->event->setAsNotRequired();
+```
+
+```php 
+class ContactEvent extends SerializedContent
+{
+    public StringTextField $event;
+
+    protected static string $table_name = 'contact_event';
+    protected static int $content_type_id = self::CONTENT_TYPE_ID;
+```
