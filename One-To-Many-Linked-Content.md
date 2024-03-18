@@ -123,6 +123,8 @@ The individual links of a one-to-many relationship are managed with `LinkedConte
 class ContactHistory extends LinkedContent
 {
     public ContactEvent $event;
+    public DateTextField $date;
+    public StringTextField $notes;
 
     protected static string $table_name = 'contact_history';
 
@@ -141,6 +143,9 @@ class ContactHistory extends LinkedContent
             ->setKey($this->link_id->key);
         // event name is not collected from request data in this context
         $this->event->event->setAsNotRequired();
+
+        $this->date = new DateTextField('Date', 'chDate', true);
+        $this->notes = new StringTextField('Notes', 'chNotes', false, '', 100);
 ```
 
 ### Bottom-level child
