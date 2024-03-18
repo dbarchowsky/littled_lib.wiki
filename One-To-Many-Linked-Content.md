@@ -16,7 +16,7 @@ In this case the parent object has a `LinkedContent` property that holds an arra
 | 1          | 13      |
 | 1          | 16      |
 
-### One-to-many link with extra data associated with the link
+### With extra data associated with the link
 
 E.g. `Contact` > `ContactHistoryLinks` > `ContactHistory[]` > `ContactEvent`
 
