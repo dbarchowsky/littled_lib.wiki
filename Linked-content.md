@@ -1,3 +1,8 @@
+## Types
+
+* [One to one linked content](#one-to-one-linked-content)
+* [One to many linked content](#one-to-many-linked-content)
+
 ## Using linked content
 
 See [Linked Content](https://github.com/dbarchowsky/littled-cms/wiki/Linked-Content-(foreign-keys)) on the `littled-cms` wiki. 
