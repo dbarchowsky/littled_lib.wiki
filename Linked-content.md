@@ -1,7 +1,12 @@
 ## Types
 
-* [One to one linked content](#one-to-one-linked-content)
-* [One to many linked content](#one-to-many-linked-content)
+### [One to one linked content](#one-to-one-linked-content)
+
+A one-to-one relationship between two tables where one is the parent to a single child record, e.g. `contact` > `address`.
+
+### [One to many linked content](#one-to-many-linked-content)
+
+A one-to-many relationship between two tables where the parent links to a series of child records, e.g. `article` > `keywords`.
 
 ## Using linked content
 
