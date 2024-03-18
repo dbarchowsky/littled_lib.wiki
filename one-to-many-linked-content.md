@@ -1,0 +1,65 @@
+## Overview
+
+### Without any extra data
+
+E.g. `Contact` > `ContactType`
+
+There can be multiple contact types, but there won't be duplicate links between the two tables. 
+
+And in the link table there are only two foreign keys, e.g. `contact_id` and `type_id`.
+
+In this case the parent object has a `LinkedContent` property that holds an array of integer values in its `$link_id` property.
+
+`ContactType` 
+| contact_id > contact(id) | type_id > type(id) |
+|------------|---------|
+| 1          | 13      |
+| 1          | 16      |
+
+### One-to-many link with extra data associated with the link
+
+E.g. `Contact` > `ContactHistoryLinks` > `ContactHistory[]` > `ContactEvent`
+
+The same event can be linked to the parent record multiple times. `ContactHistory` contains a date field indicating when the status was updated. So a contact can change from "emailed" to "on hiatus" to "made purchase" and back to "on hiatus". 
+
+#### Database structure
+
+| `contact` | 
+|-----------| 
+| `id`      | 
+| etc...    | 
+
+| `contact_history` | 
+|-------------------|
+| `id` (optional)   |
+| `contact_id` --> `contact(id)` |
+| `event_id` --> `contact_event(id)` |
+| `date` |
+| `notes` |
+
+| `contact_event` |
+|-----------------|
+| `id`            |
+| `name`          |
+
+```mysql
+SELECT 
+    c.name AS `contact`,
+    e.event,
+    h.date,
+    h.notes,
+    h.contact_id,
+    h.event_id
+FROM contact_history h 
+INNER JOIN contact c ON h.contact_id = c.id
+INNER JOIN contact_event e ON h.event_id = e.id;
+```
+
+| contact | event| date | notes | contact_id | event_id |
+|---------|------|------|-------|------------|----------|
+| Damien Barch | "emailed" | 2024-01-03| "Send proposal" | 1 | 8 |
+| Damien Barch | "received response" | 2024-01-13 | "Received rude email telling me to go to hell" | 1 | 9|
+| Damien Barch | "suspended" | 2024-01-14 | "I never want to work with them again!" | 1 | 13|
+| Damien Barch | "received response" | 2024-01-21 | "Said they were sorry." | 1 | 9| 
+| Damien Barch | "reactivated" | 2024-01-22 | | 1 | 16 |
+
