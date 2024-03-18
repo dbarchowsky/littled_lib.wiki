@@ -129,9 +129,9 @@ class ContactHistory extends LinkedContent
     public function __construct()
     {
         $this->primary_id = (new ForeignKeyInput('contact_id', Contact::ID_KEY, true))
-            ->setColumnName('contact_id);
+            ->setColumnName('contact_id');
         $this->link_id = (new ForeignKeyInput('event_id', 'contactEventId', true))
-            ->setColumnName('event_id)
+            ->setColumnName('event_id')
             ->setAllowMultiple(false);
 
         $this->event = new ContactEvent();
