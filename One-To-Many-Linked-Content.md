@@ -65,10 +65,7 @@ INNER JOIN contact_event e ON h.event_id = e.id;
 
 #### PHP classes
 
-`Contact` (`SectionContent`)
-`ContactHistoryLinks` (`OneToManyContentLink`)
-`ContactHistory` (`SerializedContent`)
-`ContactEvent` (`SerializedContent`)
+Primary content class (`SectionContent`). This is the top-level parent record. It will have `SerializedContent` properties as one-to-one links to child records, or `OneToManyContentLink` properties as one-to-many links to child records.
 
 ```php
 class Contact extends SectionContent
@@ -83,6 +80,8 @@ class Contact extends SectionContent
         $this->history = new ContactHistoryLinks();
 ```
 
+One to many links are managed by `OneToManyContentLink`. This manages the array of child records.
+
 ```php 
 class ContactHistoryLinks extends OneToManyContentLink
 {
@@ -95,6 +94,8 @@ class ContactHistoryLinks extends OneToManyContentLink
         $this->primary_id = (new ForeignKeyInput('Contact id', LittledGlobals::ID_KEY))
             ->setColumnName('contact_id');
 ```
+
+The individual links of a one-to-many relationship are managed with `LinkedContent` objects. This stores the parent and child record ids along with any data associated specifically with the link, e.g. time the link was created, or notes about the link.  
 
 ```php
 class ContactHistory extends LinkedContent
@@ -119,6 +120,8 @@ class ContactHistory extends LinkedContent
         // event name is not collected from request data in this context
         $this->event->event->setAsNotRequired();
 ```
+
+The bottom-level child record is `SerializedContent` which automatically assumes a primary key record id property along with the other fields in the child record.
 
 ```php 
 class ContactEvent extends SerializedContent
