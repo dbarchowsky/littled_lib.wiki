@@ -43,7 +43,7 @@ class Contact
         $this->address->id->setKey('addressId');
 ```
 
-With that, any calls to `$contact->save()` or `$contact->read()` or `$contact->collectRequestData()` will automatically loop in the address id, assuming that the table structure in the database is like the following. And other properties of the address object will be assigned values if corresponding fields are found in the recordset.
+With that, any calls to `$contact->save()` or `$contact->read()` or `$contact->collectRequestData()` will automatically loop in the address id, assuming that the table structure in the database is like the following. Other properties of the address object will also be assigned values if corresponding fields are found in the recordset.
 
 `setRecordsetPrefix()` maps fields returned from a query with property values of child objects. 
 
