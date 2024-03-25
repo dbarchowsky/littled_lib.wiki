@@ -52,3 +52,5 @@ So, for example, if a query returns a field `address_first_name`, the values of 
 Recordset field `$row->address_first_name` maps to => recordset_prefix `'address_'` + property name `$first_name`.
 
 N.B., when an object has been assigned a recordset prefix, do not change the column name of its primary key with `->setColumnName()`. Doing so  will interfere with the PK field mapping. 
+
+## 
