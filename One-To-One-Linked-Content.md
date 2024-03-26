@@ -6,19 +6,22 @@ Simple foreign key link between parent and child record.
 
 ## Sample database structure
 
-| `contact` | 
-|---------| 
-| `id`      |
-| `address_id` --> `address(id)` |
-| `company` |
-| etc...  |
-
-| `address` |
-|---------|
-| `id`      |
-| `first_name` |
-| `last_name`  |
-| etc...     |
+```mermaid
+classDiagram
+  class contact {
+    INT PK id
+    INT FK address_id
+    VARCHAR organization
+    ...
+  }
+  class address {
+    INT PK id
+    VARCHAR first_name
+    VARCHAR last_name
+    ...
+  }
+  contact -- address : contact(address_id) -> address(id)
+```
 
 ## littled_lib content objects
 
@@ -53,4 +56,32 @@ Recordset field `$row->address_first_name` maps to => recordset_prefix `'address
 
 N.B., when an object has been assigned a recordset prefix, do not change the column name of its primary key with `->setColumnName()`. Doing so  will interfere with the PK field mapping. 
 
-## 
+## Pointers to child content properties
+
+If the parent class contains properties that are pointers to fields of the child record, the names of the parent and child properties must correspond for data retrieval methods to work correctly.
+
+For example 
+
+```mermaid
+classDiagram
+  class ContactHistory {
+    PrimaryKeyInput $id
+    ForeignKeyInput $primary_id
+    ForeignKeyInput $link_id
+    StringTextField $date
+    StringTextField $notes
+    ClassEvent $event_obj
+    StringTextField $event
+    IntegerTextField $slot --> ContactEvent
+ }
+  class ContactEvent {
+    PrimaryKeyInput $id
+    StringTextInput $event
+    IntegerTextInput $slot
+}
+ContactHistory -- ContactEvent : $event_obj
+ContactHistory .. ContactEvent : $event (pointer)
+ContactHistory .. ContactEvent : $slot (pointer)
+```
+
+`ContactEvent` has a `RequestInput` property named `$event` that maps to a column in its table. Therefore, any pointer to that property in `ContactHistory` must also be named `$event`. In this case, that in turn requires that the `ContactEvent` property of `ContactHistory` must be named something else, e.g. `$event_obj`.
