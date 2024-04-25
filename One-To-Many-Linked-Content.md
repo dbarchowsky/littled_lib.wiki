@@ -142,8 +142,6 @@ class ContactHistory extends LinkedContent
         // event id is collected from request data by the ContactHistory->link_id property
         $this->event->id
             ->setKey($this->link_id->key);
-        // event name is not collected from request data in this context
-        $this->event->event->setAsNotRequired();
 
         $this->date = new DateTextField('Date', 'chDate', true);
         $this->notes = new StringTextField('Notes', 'chNotes', false, '', 100);
