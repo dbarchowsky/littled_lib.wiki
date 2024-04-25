@@ -136,7 +136,9 @@ class ContactHistory extends LinkedContent
             ->setColumnName('event_id')
             ->setAllowMultiple(false);
 
-        $this->event = new ContactEvent();
+        $this->event = (new ContactEvent())
+            ->setMySQLi(static::getMysqli())
+            ->setAsNotRequired();
         // event id is collected from request data by the ContactHistory->link_id property
         $this->event->id
             ->setAsNotRequired()
