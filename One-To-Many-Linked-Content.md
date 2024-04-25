@@ -141,7 +141,6 @@ class ContactHistory extends LinkedContent
             ->setAsNotRequired();
         // event id is collected from request data by the ContactHistory->link_id property
         $this->event->id
-            ->setAsNotRequired()
             ->setKey($this->link_id->key);
         // event name is not collected from request data in this context
         $this->event->event->setAsNotRequired();
