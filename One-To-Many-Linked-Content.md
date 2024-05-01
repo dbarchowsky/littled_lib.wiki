@@ -130,6 +130,11 @@ class ContactHistory extends LinkedContent
 
     public function __construct()
     {
+        parent::__construct($id);
+
+        // Configure the object's $id property if there is no id column on this table
+        $this->id->setAsNotRequired()->setIsDatabaseField(false);
+
         $this->primary_id = (new ForeignKeyInput('contact_id', Contact::ID_KEY, true))
             ->setColumnName('contact_id');
         $this->link_id = (new ForeignKeyInput('event_id', 'contactEventId', true))
