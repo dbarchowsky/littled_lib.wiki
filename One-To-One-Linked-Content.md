@@ -43,7 +43,6 @@ class Contact
     public function __construct()
     {
         $this->address = (new Address())->setRecordsetPrefix('address_');
-        $this->address->id->setKey('addressId');
 ```
 
 With that, any calls to `$contact->save()` or `$contact->read()` or `$contact->collectRequestData()` will automatically loop in the address id, assuming that the table structure in the database is like the following. Other properties of the address object will also be assigned values if corresponding fields are found in the recordset.
