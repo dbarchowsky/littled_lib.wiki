@@ -152,6 +152,16 @@ class ContactHistory extends LinkedContent
         $this->notes = new StringTextField('Notes', 'chNotes', false, '', 100);
 ```
 
+#### Linked content without primary keys
+
+Disable the inherited `$id` property.
+
+```php
+    public function __construct()
+    {
+        $this->id->setAsNotRequired()->setIsDatabaseField(false);
+```
+
 ### Bottom-level child
 
 The bottom-level child record is `SerializedContent` which automatically assumes a primary key record id property along with the other fields in the child record.
