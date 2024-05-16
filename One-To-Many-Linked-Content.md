@@ -63,6 +63,31 @@ INNER JOIN contact_event e ON h.event_id = e.id;
 | Damien Barch | "received response" | 2024-01-21 | "Said they were sorry." | 1 | 9| 
 | Damien Barch | "reactivated" | 2024-01-22 | | 1 | 16 |
 
+### Naming
+
+In the `LinkedContent` derived class, the `$link_id` property holds the record id value of the linked record. 
+
+`ForeignKeyInput::setColumnName()` defines the column name for this field in the link table. 
+
+```php
+    public function __construct()
+    {
+        /* ... */
+        $this->link_id->setColumnName('b_id'); // <-- table a_b_link's column holding the linked record id is named "b_id"
+```
+
+The `LinkedContent` derived class will also contain an property for the object corresponding to the linked record. 
+
+In stored procedures used to retrieve listings linked to the parent record, child records will use aliases with a prefix matching the prefix of the link id column.
+
+```php
+    public function __construct()
+    {
+        /* ... */
+        $this->my_link = (new MyLink())
+            ->setRecordsetPrefix('b_');
+```
+
 ## PHP classes
 
 Primary content class (`SectionContent`). This is the top-level parent record. It will have `SerializedContent` properties as one-to-one links to child records, or `OneToManyContentLink` properties as one-to-many links to child records.
