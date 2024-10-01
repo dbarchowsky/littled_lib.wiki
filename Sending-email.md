@@ -1,3 +1,5 @@
+## Littled Mailer class
+
 Override the `Littled\Utility\Mailer` class to specify the SMTP host and port.
 
 ```php
@@ -8,6 +10,8 @@ class MyMailer extends Mailer
     public static ?int $port = SMTP::SMTP_PORT;
 }
 ```
+
+## Sending email
 
 Call `MyMailer::send()` to send an email.
 
@@ -22,5 +26,7 @@ $mail = (new BFHMailer())
     ->setBody($body);
 $mail->send();
 ```
+
+## Using remote email services
 
 For example, after signing up with MXRoute, a remote SMTP server address and port are provided. An email account is then created on that service. In the above example, the login information for that account are stored in `SMTP::SENDER_ACCOUNT` and `SMTP::SENDER_PASSWORD`.
