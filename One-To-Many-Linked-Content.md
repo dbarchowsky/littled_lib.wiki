@@ -199,3 +199,7 @@ class ContactEvent extends SerializedContent
     protected static string $table_name = 'contact_event';
     protected static int $content_type_id = self::CONTENT_TYPE_ID;
 ```
+
+## Employing in CMS
+
+See [Linked Content (foreign keys)](https://github.com/dbarchowsky/littled-cms/wiki/Linked-Content-(foreign-keys)) on the littled-cms wiki.
