@@ -1,5 +1,25 @@
 ## Overview
 
+### Example
+
+```mermaid
+erDiagram
+    link_table ||--o{ table_one : id
+    link_table ||--o{ table_two : id
+    table_one {
+        PK_int id
+    }
+    table_two {
+        PK_int id
+    }
+    link_table {
+        PK_int id
+        FK_int table_one_id
+        FK_int table_two_id
+        varchar(50) other_data
+    }
+```
+
 ### Without any extra data
 
 E.g. `Contact` > `ContactType`
@@ -123,12 +143,12 @@ $content->linked->setLinkId(20);
 $content->linked->setLinkId([4, 8, 23, 16])
 ```
 
-### One-to-many content links
+### Many-to-many content links
 
-One to many links are managed by `OneToManyContentLink`. This manages the array of child records.
+Many to many links are managed by `ManyToManyContentLink`. This manages the array of child records.
 
 ```php 
-class ContactHistoryLinks extends OneToManyContentLink
+class ContactHistoryLinks extends ManyToManyContentLink
 {
     /** @var ContactHistory[] */
     protected array $records = [];
