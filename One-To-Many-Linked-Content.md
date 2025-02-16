@@ -14,11 +14,17 @@ The `OneToManyLinkedContent` class has a `$records` property that is a list of t
 
 Derived from `\Littled\PageContent\Serialized\LinkedContent`. 
 
-The class defines two properties: `PrimaryKeyInput $id` and `ForeignKeyInput $parent_id`. 
+The class defines the following properties: 
+
+* `PrimaryKeyInput $id` 
+* `ForeignKeyInput $parent_id`
+* `SerializedContent $link`
 
 Content classes that inherit from this type will add any properties representing additional database fields and define a `$table_name` property value. 
 
 Also the classes that inherit from `OneToManySerializedRecordLink` will define a property that is the child record that links to the parent record. E.g. `ContactType` which links to `Contact` or `Keyword` that links to `Article`. 
+
+Inherited classes will implement the abstract method `setLinkedPointer()` which points `OneToManySerializedRecordLink::$link` to the content property of the inherited class.
 
 ## Bottom-level child content record
 
