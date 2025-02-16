@@ -37,12 +37,15 @@ class Contact
 
 The name of the field in the parent record that links to the child record is configured in the parent object's constructor.
 
+Also, rename the key of the primary key property of the child record to avoid clashes with the primary key property of the parent.
+
 ```php
 class Contact
 {
     public function __construct()
     {
         $this->address = (new Address())->setRecordsetPrefix('address_');
+        $this->address->id->setKey('addrId');
 ```
 
 With that, any calls to `$contact->save()` or `$contact->read()` or `$contact->collectRequestData()` will automatically loop in the address id, assuming that the table structure in the database is like the following. Other properties of the address object will also be assigned values if corresponding fields are found in the recordset.
