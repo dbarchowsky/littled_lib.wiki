@@ -23,3 +23,24 @@ Also the classes that inherit from `OneToManySerializedRecordLink` will define a
 ## Bottom-level child content record
 
 That bottom-level child record is represented by a class derived from `SerializedContent` or `SectionContent`.
+
+```mermaid
+---
+title: Example of OneToManyLinkedContent class relationships
+---
+classDiagram
+    SerializedContent <|-- Contact
+    SerializedContent : PrimaryKeyInput $id
+    class Contact {
+        ContactTypeLinks $types
+        mixed ...OtherDatabaseProperties
+    }
+    Contact --> ContactTypeLinks
+    OneToManyLinkedContent <|--ContactTypeLinks
+    OneToManyLinkedContent : array $records
+    OneToManyLinkedContent : static string $content_class
+    class ContactTypeLinks {
+        ContactTypeLink[] $records
+        static string $content_class='ContactTypeLink'
+    }
+```
