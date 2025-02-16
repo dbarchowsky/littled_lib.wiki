@@ -4,7 +4,7 @@ Top-level parent class inherits from `SerializedContent`. The top-level parent h
 
 E.g. A contact with a list of categories, or a content record with links to a series of keywords.
 
-## OneToManyLinkedContent
+### OneToManyLinkedContent
 
 The `OneToManyLinkedContent` class has a `$records` property that is a list of the records linked to the parent record. Each of the items in the `$records` list is derived from `OneToManySerializedRecordLink`. 
 
