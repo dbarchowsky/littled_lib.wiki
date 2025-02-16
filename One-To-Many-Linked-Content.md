@@ -1,10 +1,12 @@
 ## Top-level parent
 
-Top-level parent class inherits from `SerializedContent`. The top-level parent has a property derived from `OneToManyLinkedContent` that manages all the records linked to the parent record. 
+Top-level parent class inherits from `SerializedContent`. 
+
+The top-level parent has a property derived from `OneToManyLinkedContent` that manages all the records linked to the parent record. 
 
 E.g. A contact with a list of categories, or a content record with links to a series of keywords.
 
-### OneToManyLinkedContent
+## OneToManyLinkedContent
 
 The `OneToManyLinkedContent` class has a `$records` property that is a list of the records linked to the parent record. Each of the items in the `$records` list is derived from `OneToManySerializedRecordLink`. 
 
@@ -16,4 +18,8 @@ The class defines two properties: `PrimaryKeyInput $id` and `ForeignKeyInput $pa
 
 Content classes that inherit from this type will add any properties representing additional database fields and define a `$table_name` property value. 
 
-Also the classes that inherit from `OneToManySerializedRecordLink` will define a property that is the child record that links to the parent record. E.g. `ContactType` which links to `Contact` or `Keyword` that links to `Article`. That bottom-level child record is represented by a class derived from `SerializedContent` or `SectionContent`.
+Also the classes that inherit from `OneToManySerializedRecordLink` will define a property that is the child record that links to the parent record. E.g. `ContactType` which links to `Contact` or `Keyword` that links to `Article`. 
+
+## Bottom-level child content record
+
+That bottom-level child record is represented by a class derived from `SerializedContent` or `SectionContent`.
