@@ -1,3 +1,11 @@
+## Overview 
+
+There is a top-level parent with a series of child records linked to it. 
+
+The parent record doesn't contain any fields or properties that link it to individual records.
+
+The child records contain have a primary key and a foreign key that links them to the parent record in addition to whatever extra data they hold.
+
 ## Top-level parent
 
 Top-level parent class inherits from `SerializedContent`. 
@@ -10,19 +18,18 @@ E.g. A contact with a list of categories, or a content record with links to a se
 
 The `OneToManyLinkedContent` class has a `$records` property that is a list of the records linked to the parent record. Each of the items in the `$records` list is derived from `OneToManySerializedRecordLink`. 
 
+**!!! Ok this is a mess. This documentation is wrong. Remove this message when it is accurate. !!!**
+
 ## OneToManySerializedRecordLink
 
-Derived from `\Littled\PageContent\Serialized\LinkedContent`. 
+Derived from `\Littled\PageContent\Serialized\LinkedContent` which in turn inherits from `\Littled\PageContent\SerializedContent`. 
 
 The class defines the following properties: 
 
 * `PrimaryKeyInput $id` 
 * `ForeignKeyInput $parent_id`
-* `SerializedContent $link`
 
 Content classes that inherit from this type will add any properties representing additional database fields and define a `$table_name` property value. 
-
-Also the classes that inherit from `OneToManySerializedRecordLink` will define a property that is the child record that links to the parent record. E.g. `ContactType` which links to `Contact` or `Keyword` that links to `Article`. 
 
 Inherited classes will implement the abstract method `setLinkedPointer()` which points `OneToManySerializedRecordLink::$link` to the content property of the inherited class.
 
