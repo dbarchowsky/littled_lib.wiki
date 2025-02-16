@@ -45,11 +45,14 @@ classDiagram
     }
     ContactTypeLinks --> ContactTypeLink
     OneToManySerializedRecordLink <|-- ContactTypeLink
-    OneToManySerializedRecordLink: PrimaryKeyInput $id
-    OneToManySerializedRecordLink: ForeignKeyInput $parent_id
+    OneToManySerializedRecordLink : PrimaryKeyInput $id
+    OneToManySerializedRecordLink : ForeignKeyInput $parent_id
+    OneToManySerializedRecordLink : SerializedContent $Link
+    OneToManySerializedRecordLink : abstract setLinkedPointer()
     class ContactTypeLink {
         ContactType $type
         StringTextField $notes
+        setLinkedPointer()
     }    
     ContactTypeLink --> ContactType
     SerializedContent <|-- ContactType
