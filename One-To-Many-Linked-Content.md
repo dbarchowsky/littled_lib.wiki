@@ -43,4 +43,18 @@ classDiagram
         ContactTypeLink[] $records
         static string $content_class='ContactTypeLink'
     }
+    ContactTypeLinks --> ContactTypeLink
+    OneToManySerializedRecordLink <|-- ContactTypeLink
+    OneToManySerializedRecordLink: PrimaryKeyInput $id
+    OneToManySerializedRecordLink: ForeignKeyInput $parent_id
+    class ContactTypeLink {
+        ContactType $type
+        StringTextField $notes
+    }    
+    ContactTypeLink --> ContactType
+    SerializedContent <|-- ContactType
+    class ContactType {
+        StringTextField $name
+        IntegerTextField $slot
+    }
 ```
