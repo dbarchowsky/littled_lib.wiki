@@ -156,8 +156,27 @@ class ContactHistoryLinks extends ManyToManyContentLink
 
     public function __construct()
     {
-        $this->primary_id = (new ForeignKeyInput('Contact id', LittledGlobals::ID_KEY))
+        parent::__construct();
+
+        /* 
+         * Override the type of object loaded into the $records property.
+         * If nothing is specified here, the default value of self::$content_class will be used.
+         */
+        $this->types_lut = ['records' => ContactHistory::class];
+
+        /*
+         * Configure the foreign key properties.
+         */
+        $this->primary_id 
+            ->setLabel('Contact id')
             ->setColumnName('contact_id');
+        $this->link_id
+            ->setLabel('Event id')
+            ->setKey('eventId')
+            ->setSetColumnName('event_id');
+
+        /* Indicate if records can share primary and link record ids */
+        $this->setAllowDuplicates();
 ```
 
 ### Linked content
