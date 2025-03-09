@@ -147,6 +147,10 @@ $content->linked->setLinkId([4, 8, 23, 16])
 
 Many to many links are managed by `ManyToManyContentLink`. This manages the array of child records.
 
+A stored procedure should be defined to retrieve the list of records linked to the parent record. 
+
+The class should implement its own version of the `::formatRecordSelectPreparedStmt()` routine that calls the stored procedure. 
+
 ```php 
 class ContactHistoryLinks extends ManyToManyContentLink
 {
@@ -177,6 +181,16 @@ class ContactHistoryLinks extends ManyToManyContentLink
 
         /* Indicate if records can share primary and link record ids */
         $this->setAllowDuplicates();
+
+        /* [snip...] */
+    }
+
+    /* [snip...] */
+
+    protected function formatRecordSelectPreparedStmt(): array
+    {
+        return ['CALL contactHistoryListingsSelect(?)', 'i', $this->getPrimaryId()];
+    }
 ```
 
 ### Linked content
