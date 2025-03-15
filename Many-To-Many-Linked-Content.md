@@ -256,3 +256,49 @@ class ContactEvent extends SerializedContent
 ## Employing in CMS
 
 See [Linked Content (foreign keys)](https://github.com/dbarchowsky/littled-cms/wiki/Linked-Content-(foreign-keys)) on the littled-cms wiki.
+
+## Working example
+
+```mermaid
+---
+title: Example of OneToManyLinkedContent class relationships
+---
+classDiagram
+    SerializedContentIO <|-- SerializedContent
+    SerializedContent <|-- SiteSection
+    SerializedContent : PrimaryKeyInput $id
+    SiteSection <|-- Contact
+    SiteSection : ContentProperties $content_properties
+    class Contact {
+        ContactTypeLinks $types
+        mixed ...OtherDatabaseProperties
+    }
+    Contact --> ContactTypeLinks
+    SerializedContentIO <|-- SerializedRecordList
+    SerializedRecordList <|-- ManyToManyLinkedContent
+    SerializedRecordList : array $records
+    ManyToManyLinkedContent <|--ContactTypeLinks
+    ManyToManyLinkedContent : array $records
+    ManyToManyLinkedContent : static string $content_class
+    class ContactTypeLinks {
+        ContactTypeLink[] $records
+        static string $content_class='ContactTypeLink'
+    }
+    ContactTypeLinks --> ContactTypeLink
+    SerializedContent <|-- LinkedContent
+    LinkedContent <|-- ManyToManySerializedRecordLink
+    ManyToManySerializedRecordLink <|-- ContactTypeLink
+    ManyToManySerializedRecordLink : ForeignKeyInput $primary_id
+    ManyToManySerializedRecordLink : ForeignKeyInput $link_id
+    class ContactTypeLink {
+        ContactType $type
+        StringTextField $notes
+        setLinkedPointer()
+    }    
+    ContactTypeLink --> ContactType
+    SerializedContent <|-- ContactType
+    class ContactType {
+        StringTextField $name
+        IntegerTextField $slot
+    }
+```
