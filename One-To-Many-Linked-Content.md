@@ -16,9 +16,39 @@ E.g. A contact with a list of categories, or a content record with links to a se
 
 ## OneToManyLinkedContent
 
-The `OneToManyLinkedContent` class has a `$records` property that is a list of the records linked to the parent record. Each of the items in the `$records` list is derived from `OneToManySerializedRecordLink`. 
+The `OneToManyLinkedContent` class has a `$records` property storing a list of the records linked to the parent record. 
 
-**!!! Ok this is a mess. This documentation is wrong. Remove this message when it is accurate. !!!**
+Each of the items in the `$records` list is derived from `OneToManySerializedRecordLink`. 
+
+### Derived class configuration 
+
+```php
+class PaymentTransactionLinks extends OneToManyLinkedContent
+{
+    /* configure the type of object stored in the $records property */
+    protected static string $content_class = PaymentTransaction::class;
+
+    public function __construct()
+    {
+        parent::__construct();
+        
+        /* configure link to parent record */
+        $this->parent_id
+            ->setLabel('Sale id')          /* label to display on frontend */
+            ->setColumnName('sale_id');    /* name of column storing this value in database */
+    }
+
+    /**
+     * @inheritdoc
+     * Identify the object type stored in the $records property for code completion purposes
+     * @return PaymentTransaction|PaymentTransaction[]
+     */
+    public function items(?int $index = null): PaymentTransaction|array
+    {
+        return parent::items($index);
+    }
+}
+```
 
 ## OneToManySerializedRecordLink
 
