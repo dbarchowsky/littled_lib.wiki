@@ -36,3 +36,48 @@ Inherited classes will implement the abstract method `setLinkedPointer()` which 
 ## Bottom-level child content record
 
 That bottom-level child record is represented by a class derived from `SerializedContent` or `SectionContent`.
+
+## Working example
+
+```mermaid
+---
+title: Example of OneToManyLinkedContent class relationships
+---
+classDiagram
+    SerializedContentIO <|-- SerializedContent
+    SerializedContent <|-- SiteSection
+    SerializedContent : PrimaryKeyInput $id
+    SiteSection <|-- Sales
+    SiteSection : ContentProperties $content_properties
+    class Sales {
+        PaymentTransactionLinks $transaction
+        mixed ...OtherDatabaseProperties
+    }
+    Sales --> PaymentTransactionLinks
+    SerializedContentIO <|-- SerializedRecordList
+    SerializedRecordList <|-- OneToManyLinkedContent
+    class SerializedRecordList {
+        ForeignKeyInput $parent_id
+        array $records
+        static string $content_class
+    }
+    OneToManyLinkedContent <|-- PaymentTransactionLinks
+    class PaymentTransactionLinks {
+        PaymentTransaction[] $records
+        static string $content_class='PaymentTransaction'
+    }
+    PaymentTransactionLinks --> PaymentTransaction
+    OneToManyLinkedContent : array $records
+    SerializedContent <|-- LinkedContent
+    LinkedContent <|-- OneToManySerializedRecordLink
+    class OneToManySerializedRecordLink {
+        PrimaryKeyInput $id
+        ForeignKeyInput $parent_id
+        SerializedContent $link
+    }
+    OneToManySerializedRecordLink <|-- PaymentTransaction
+    class PaymentTransaction {
+        ForeignKeyInput $sale_id
+        mixed ...OtherDatabaseProperties
+    }
+```
