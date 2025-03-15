@@ -63,9 +63,31 @@ Content classes that inherit from this type will add any properties representing
 
 Inherited classes will implement the abstract method `setLinkedPointer()` which points `OneToManySerializedRecordLink::$link` to the content property of the inherited class.
 
-## Bottom-level child content record
+### Derived class configuration 
 
-That bottom-level child record is represented by a class derived from `SerializedContent` or `SectionContent`.
+```php
+class PaymentTransaction extends OneToManySerializedRecordLink
+{
+    /* [... data properties specific to this object] */
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        /* this object gets its own key for its id because each linked record in the list has its own unique id */
+        $this->id->setKey('ptId');
+
+        /* Set the frontend display label and the name of database column that links to the parent record */
+        $this->parent_id
+            ->setLabel('Sale')
+            ->setColumnName('sale_id');
+
+        /* for convenience, set point to plain-english property that links to the parent record */
+        $this->sale_id = &$this->parent_id;
+
+        /* [... configure other database properties specific to this object] */
+    }
+```
 
 ## Working example
 
