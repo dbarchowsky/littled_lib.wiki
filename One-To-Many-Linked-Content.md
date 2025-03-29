@@ -16,6 +16,8 @@ E.g. A contact with a list of categories, or a content record with links to a se
 
 ## OneToManyLinkedContent
 
+This class doesn't stand in for any database object itself. It only maintains the list of linked records. 
+
 The `OneToManyLinkedContent` class has a `$records` property storing a list of the records linked to the parent record. 
 
 Each of the items in the `$records` list is derived from `OneToManySerializedRecordLink`. 
