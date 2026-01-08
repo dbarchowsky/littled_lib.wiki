@@ -13,7 +13,7 @@ erDiagram
         PK_int id
     }
     link_table {
-        PK_int id
+        PK_int id (optional)
         FK_int table_one_id
         FK_int table_two_id
         varchar(50) other_data
