@@ -162,12 +162,6 @@ class ContactHistoryTypes extends JunctionRecordList
     {
         parent::__construct();
 
-        /* 
-         * Override the type of object loaded into the $records property.
-         * If nothing is specified here, the default value of self::$content_class will be used.
-         */
-        $this->types_lut['records'] = ContactTypeLink::class;
-
         /*
          * Configure the foreign key properties.
          */
