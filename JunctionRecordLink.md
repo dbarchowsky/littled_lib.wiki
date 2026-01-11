@@ -13,7 +13,6 @@ erDiagram
         PK_int id
     }
     link_table {
-        PK_int id
         FK_int table_one_id
         FK_int table_two_id
         varchar(50) other_data
@@ -143,20 +142,21 @@ $content->linked->setLinkId(20);
 $content->linked->setLinkId([4, 8, 23, 16])
 ```
 
-### Many-to-many content links
+### Junction record links
 
-Many to many links are managed by `ManyToManyContentLink`. This manages the array of child records.
+Junction links are managed by `JunctionRecordLink`. This manages the array of child records.
 
 A stored procedure should be defined to retrieve the list of records linked to the parent record. 
 
 The class should implement its own version of the `::formatRecordSelectPreparedStmt()` routine that calls the stored procedure. 
 
 ```php 
-class ContactHistoryLinks extends ManyToManyContentLink
+class ContactHistoryTypes extends JunctionRecordList
 {
-    /** @var ContactHistory[] */
+    /** @var ContactType[] */
     protected array $records = [];
-    protected static string $content_class = ContactHistory::class;
+    /* Declare this in the derived class so it can maintain a value independent from the parent class */
+    protected static string $content_class;
 
     public function __construct()
     {
@@ -166,30 +166,30 @@ class ContactHistoryLinks extends ManyToManyContentLink
          * Override the type of object loaded into the $records property.
          * If nothing is specified here, the default value of self::$content_class will be used.
          */
-        $this->types_lut = ['records' => ContactHistory::class];
+        $this->types_lut['records'] = ContactTypeLink::class;
 
         /*
          * Configure the foreign key properties.
          */
-        $this->primary_id 
+        $this->parent_id 
             ->setLabel('Contact id')
             ->setColumnName('contact_id');
-        $this->link_id
-            ->setLabel('Event id')
-            ->setKey('eventId')
-            ->setSetColumnName('event_id');
 
         /* Indicate if records can share primary and link record ids */
         $this->setAllowDuplicates();
 
-        /* [snip...] */
+        /* Call this at runtime instead of assigning it directly. */
+        static::getContentClass();
     }
 
     /* [snip...] */
 
-    protected function formatRecordSelectPreparedStmt(): array
+    protected function formatRecordSelectQuery(): array
     {
-        return ['CALL contactHistoryListingsSelect(?)', 'i', $this->getPrimaryId()];
+        /*
+         * Override JunctionRecordLink's default SQL SELECT statement with procedure, if desired 
+         */
+        return ['CALL contactTypeListingsSelect(?)', 'ii', $this->getParentId(), $this->getLinkedId()];
     }
 ```
 
@@ -198,36 +198,51 @@ class ContactHistoryLinks extends ManyToManyContentLink
 The individual links of a one-to-many relationship are managed with `LinkedContent` objects. This stores the parent and child record ids along with any data associated specifically with the link, e.g. time the link was created, or notes about the link.  
 
 ```php
-class ContactHistory extends LinkedContent
+class ContactTypeLink extends JunctionRecordLink
 {
-    public ContactEvent $event;
-    public DateTextField $date;
-    public StringTextField $notes;
+    public ContactType           $type;
+    public StringTextField       $date;
+    public StringTextField       $notes;
 
-    protected static string $table_name = 'contact_history';
+    protected static string $table_name = 'contact_type_link';
 
     public function __construct()
     {
-        parent::__construct($id);
+        /*
+         * JunctionRecordLink calls $this->id->setIsDatabaseField(false) to take that property out of 
+         * equation when retrieving records.
+         */ 
+        parent::__construct();
 
-        // Configure the object's $id property if there is no id column on this table
-        $this->id->setAsNotRequired()->setIsDatabaseField(false);
-
-        $this->primary_id = (new ForeignKeyInput('contact_id', Contact::ID_KEY, true))
+        $this->parent_id
+            ->setLabel('Contact id')
             ->setColumnName('contact_id');
-        $this->link_id = (new ForeignKeyInput('event_id', 'contactEventId', true))
-            ->setColumnName('event_id')
-            ->setAllowMultiple(false);
 
-        $this->event = (new ContactEvent())
-            ->setMySQLi(static::getMysqli())
-            ->setAsNotRequired();
-        // event id is collected from request data by the ContactHistory->link_id property
-        $this->event->id
-            ->setKey($this->link_id->key);
+        $this->type = (new ContactType())->shareConnection($this);
+        $this->type->id
+            ->setAsNotRequired()
+            ->setKey('ctId')
+            ->setColumnName('type_id');
 
-        $this->date = new DateTextField('Date', 'chDate', true);
+        /*
+         * The RequestInput properties of this object are excluded when collecting request data.
+         */
+        $this->type->setAsNotRequired();
+
+        /*
+         * Point the link_id property at the child record object.
+         */
+        $this->link_id = &$this->type->id;
+
+        /*
+         * Set up request data collection for any additional columns in the link table.
+         */
         $this->notes = new StringTextField('Notes', 'chNotes', false, '', 100);
+
+        /*
+         * Additional pointers to the child record can be added for convenience.
+         */
+        $this->date = &$this->type->date;
 ```
 
 #### Linked content without primary keys
@@ -245,12 +260,10 @@ Disable the inherited `$id` property.
 The bottom-level child record is `SerializedContent` which automatically assumes a primary key record id property along with the other fields in the child record.
 
 ```php 
-class ContactEvent extends SerializedContent
+class ContactType extends SerializedContent
 {
-    public StringTextField $event;
-
     protected static string $table_name = 'contact_event';
-    protected static int $content_type_id = self::CONTENT_TYPE_ID;
+    protected static int $content_type_id = 35; /* < Corresponding site_section.id value from the database. */
 ```
 
 ## Employing in CMS
@@ -261,7 +274,7 @@ See [Linked Content (foreign keys)](https://github.com/dbarchowsky/littled-cms/w
 
 ```mermaid
 ---
-title: Example of OneToManyLinkedContent class relationships
+title: Example of JunctionRecordList class relationships
 ---
 classDiagram
     SerializedContentIO <|-- SerializedContent
