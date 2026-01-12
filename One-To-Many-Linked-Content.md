@@ -70,7 +70,7 @@ class PaymentTransactionLinks extends OneToManyRecordList
 }
 ```
 
-## OneToManySerializedRecordLink
+## OneToManyRecordLink
 
 Derived from `\Littled\PageContent\Serialized\LinkedContent` which in turn inherits from `\Littled\PageContent\SerializedContent`. 
 
@@ -86,7 +86,7 @@ Inherited classes will implement the abstract method `setLinkedPointer()` which 
 ### Derived class configuration 
 
 ```php
-class PaymentTransaction extends OneToManySerializedRecordLink
+class PaymentTransaction extends OneToManyRecordLink
 {
     /* [... data properties specific to this object] */
 
