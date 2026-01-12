@@ -25,10 +25,12 @@ Each of the items in the `$records` list is derived from `OneToManySerializedRec
 ### Derived class configuration 
 
 ```php
-class PaymentTransactionLinks extends OneToManyLinkedContent
+class PaymentTransactionLinks extends OneToManyRecordList
 {
-    /* configure the type of object stored in the $records property */
-    protected static string $content_class = PaymentTransaction::class;
+    /** @var PaymentTransaction */
+    public array $records;
+    /* Declare in derived class to allow it to maintain a value independent of the parent class */
+    protected static string $content_class;
 
     public function __construct()
     {
@@ -38,6 +40,22 @@ class PaymentTransactionLinks extends OneToManyLinkedContent
         $this->parent_id
             ->setLabel('Sale id')          /* label to display on frontend */
             ->setColumnName('sale_id');    /* name of column storing this value in database */
+
+        /*
+         * Configure any additional fields for this record type here...
+         */
+
+        /* Set this value at runtime */
+        static::getContentClass();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public static function getContentClass(): string
+    {
+        static::$content_class ??= PaymentTransaction::class;
+        return parent::getContentClass();
     }
 
     /**
