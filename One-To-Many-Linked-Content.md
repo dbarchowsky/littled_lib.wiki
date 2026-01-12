@@ -27,7 +27,7 @@ Each of the items in the `$records` list is derived from `OneToManySerializedRec
 ```php
 class PaymentTransactionLinks extends OneToManyRecordList
 {
-    /** @var PaymentTransaction */
+    /** @var PaymentTransaction[] */
     public array $records;
     /* Declare in derived class to allow it to maintain a value independent of the parent class */
     protected static string $content_class;
